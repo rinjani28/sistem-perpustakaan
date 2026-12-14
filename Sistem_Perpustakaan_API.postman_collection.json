@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Sistem Manajemen Data Buku Perpustakaan API",
+    "description": "Koleksi 4 endpoint dasar RESTful API untuk tabel buku (db_perpustakaan).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET Semua Data Buku",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8008/api/buku",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8008",
+          "path": ["api", "buku"]
+        }
+      }
+    },
+    {
+      "name": "2. POST Tambah Data Buku",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kd_buku\": \"BK005\",\n  \"judul_buku\": \"Keamanan Jaringan dan Sistem Operasi Linux\",\n  \"tahun_terbit\": 2026,\n  \"kd_kategori\": \"K04\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8008/api/buku",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8008",
+          "path": ["api", "buku"]
+        }
+      }
+    },
+    {
+      "name": "3. PUT Ubah Data Buku",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul_buku\": \"Keamanan Jaringan dan Sistem Operasi Linux (Edisi Revisi)\",\n  \"tahun_terbit\": 2026,\n  \"kd_kategori\": \"K02\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8008/api/buku/update/BK005",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8008",
+          "path": ["api", "buku", "update", "BK005"]
+        }
+      }
+    },
+    {
+      "name": "4. DELETE Hapus Data Buku",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8008/api/buku/destroy/BK005",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8008",
+          "path": ["api", "buku", "destroy", "BK005"]
+        }
+      }
+    }
+  ]
+}
